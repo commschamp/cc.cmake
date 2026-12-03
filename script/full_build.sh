@@ -30,7 +30,7 @@ if [ -z "${DEFAULT_SANITIZERS}" ]; then
 fi
 
 if [ -z "${QT_VER}" ]; then
-    export QT_VER=5
+    export QT_VER=6
 fi
 
 if [ -z "${PROJ_INCLUDE}" ]; then
@@ -45,9 +45,9 @@ cmake .. \
     -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DOPT_USE_CCACHE=${USE_CCACHE} \
     -DOPT_WITH_DEFAULT_SANITIZERS=${DEFAULT_SANITIZERS} -DOPT_QT_MAJOR_VERSION=${QT_VER} "$@"
 
-procs=$(nproc)
-if [ -n "${procs}" ]; then
-    procs_param="--parallel ${procs}"
-fi
+#procs=$(nproc)
+#if [ -n "${procs}" ]; then
+#    procs_param="--parallel ${procs}"
+#fi
 
 cmake --build ${BUILD_DIR} --config ${BUILD_TYPE} ${procs_param}
