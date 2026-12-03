@@ -41,6 +41,12 @@ option (BUILD_SHARED_LIBS "Build as shared libraries (applicable to selected pro
 
 ################################################################################################
 
+if (("${CMAKE_VERSION}" VERSION_GREATER_EQUAL "3.30") AND
+    (NOT DEFINED CMAKE_POLICY_DEFAULT_CMP0167))
+    # Find boost cmake configuration from the boost installation
+    cmake_policy(SET CMP0167 NEW)
+endif ()
+
 if ("${OPT_EXTERNALS_DIR}" STREQUAL "")
     set (OPT_EXTERNALS_DIR "${PROJECT_SOURCE_DIR}/externals")
 endif ()
