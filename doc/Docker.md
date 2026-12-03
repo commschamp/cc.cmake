@@ -90,3 +90,16 @@ docker run --network host --rm -it cc:latest cc_mqtt5_client_sub -v -t "#"
 docker run --network host -e DISPLAY=${DISPLAY} -v /tmp/.X11-unix:/tmp/.X11-unix --device /dev/dri --rm -it cc:latest cc_view
 ```
 
+On Ubuntu-26.04 running wayland the GUI application the command above needs to be changed to:
+```
+XAUTH_FILE=$(ls /run/user/$(id -u)/xauth_* | head -n 1)
+docker run \
+  --network host \
+  -e DISPLAY=:0 \
+  -e XAUTHORITY=/tmp/.Xauth \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  -v "${XAUTH_FILE}:/tmp/.Xauth:ro" \
+  --device /dev/dri \
+  cc:latest cc_view
+```
+
