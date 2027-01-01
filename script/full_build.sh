@@ -45,9 +45,9 @@ cmake .. \
     -DCMAKE_BUILD_TYPE=${BUILD_TYPE} -DOPT_USE_CCACHE=${USE_CCACHE} \
     -DOPT_WITH_DEFAULT_SANITIZERS=${DEFAULT_SANITIZERS} -DOPT_QT_MAJOR_VERSION=${QT_VER} "$@"
 
-#procs=$(nproc)
-#if [ -n "${procs}" ]; then
-#    procs_param="--parallel ${procs}"
-#fi
+procs=$(nproc)
+if [ -n "${procs}" ]; then
+    procs_param="--parallel ${procs}"
+fi
 
 cmake --build ${BUILD_DIR} --config ${BUILD_TYPE} ${procs_param}
